@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
+using SmartPark.Borders.Adapters;
 using SmartPark.Borders.Dtos.ParkingLot.Request;
 using SmartPark.Borders.Interfaces.Repositories;
 using SmartPark.Borders.Interfaces.UseCases.ParkingLot;
 using SmartPark.Borders.Shared.Response;
-using SmartPark.Infrastructure.Adapters;
 
 namespace SmartPark.Application.UseCases.ParkingLot
 {

@@ -3,7 +3,7 @@ using SmartPark.Borders.Dtos.ParkingLot.Request;
 using SmartPark.Borders.Dtos.ParkingLot.Response;
 using SmartPark.Domain.Entities.ParkingLot;
 
-namespace SmartPark.Infrastructure.Adapters
+namespace SmartPark.Borders.Adapters
 {
     public static class ParkingLotAdapter
     {

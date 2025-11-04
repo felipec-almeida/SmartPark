@@ -14,7 +14,7 @@ namespace SmartPark.Application.UseCases.ParkingLot
             _parkingLotRepository = parkingLotRepository;
         }
 
-        public async Task<BasePatchResponse?> Execute((Guid, PatchParkingLotRequest) request)
+        public async Task<BasePatchOrPutResponse?> Execute((Guid, PatchParkingLotRequest) request)
         {
             var response = await _parkingLotRepository.PatchAsync(request);
 

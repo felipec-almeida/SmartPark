@@ -1,10 +1,10 @@
-﻿using SmartPark.Borders.Dtos.ParkingLot.Request;
+﻿using SmartPark.Borders.Adapters;
+using SmartPark.Borders.Dtos.ParkingLot.Request;
 using SmartPark.Borders.Dtos.ParkingLot.Response;
 using SmartPark.Borders.Interfaces.Repositories;
 using SmartPark.Borders.Interfaces.UseCases.ParkingLot;
 using SmartPark.Borders.Shared;
 using SmartPark.Borders.Shared.Extensions;
-using SmartPark.Infrastructure.Adapters;
 
 namespace SmartPark.Application.UseCases.ParkingLot
 {

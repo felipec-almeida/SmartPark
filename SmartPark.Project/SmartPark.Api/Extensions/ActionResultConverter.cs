@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SmartPark.Borders.Shared.Messages;
 using SmartPark.Borders.Shared.Response;
+using SmartPark.Domain.Exceptions;
 
 namespace SmartPark.Api.Extensions
 {
@@ -39,7 +40,7 @@ namespace SmartPark.Api.Extensions
                     BaseErrorResponse errorResponse =>
                         new BadRequestObjectResult(errorResponse),
 
-                    BasePatchResponse patchResponse =>
+                    BasePatchOrPutResponse patchResponse =>
                         new OkObjectResult(patchResponse with
                         {
                             Message = ResponseMessages.GetMessage(controllerName, 204)
@@ -62,6 +63,14 @@ namespace SmartPark.Api.Extensions
                 {
                     Errors = errors
                 });
+            }
+            catch (BadRequestException ex)
+            {
+                return new ObjectResult(new BaseErrorResponse
+                {
+                    Errors = new[] { ResponseMessages.GetMessage(controllerName, 400), ex.Message }
+                })
+                { StatusCode = 400 };
             }
             catch (Exception ex)
             {

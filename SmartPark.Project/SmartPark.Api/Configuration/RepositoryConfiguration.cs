@@ -8,6 +8,7 @@ namespace SmartPark.Api.Configuration
         public static IServiceCollection ConfigureRepositories(this IServiceCollection services)
         {
             services.AddScoped<IParkingLotRepository, ParkingLotRepository>();
+            services.AddScoped<IParkingRecordRepository, ParkingRecordRepository>();
 
             return services;
         }

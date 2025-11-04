@@ -12,6 +12,16 @@
                 [400] = "Erro ao processar estacionamento.",
                 [404] = "Estacionamento não encontrado.",
                 [500] = "Erro interno ao processar estacionamento."
+            },
+
+            ["ParkingRecordsController"] = new Dictionary<int, string>
+            {
+                [200] = "Registro retornado com sucesso.",
+                [201] = "Registro criado com sucesso.",
+                [204] = "Registro atualizado com sucesso.",
+                [400] = "Erro ao processar registro.",
+                [404] = "Registro não encontrado.",
+                [500] = "Erro interno ao processar registro."
             }
         };
 

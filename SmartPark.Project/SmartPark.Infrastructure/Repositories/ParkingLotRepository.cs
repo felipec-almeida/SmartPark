@@ -2,7 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using SmartPark.Borders.Dtos.ParkingLot;
 using SmartPark.Borders.Dtos.ParkingLot.Request;
+using SmartPark.Borders.Dtos.ParkingLot.Response;
 using SmartPark.Borders.Interfaces.Repositories;
+using SmartPark.Borders.Interfaces.Services;
 using SmartPark.Borders.Shared.Response;
 using SmartPark.Domain.Entities.ParkingLot;
 using SmartPark.Infrastructure.Context.ParkingLot;
@@ -12,12 +14,12 @@ namespace SmartPark.Infrastructure.Repositories
     public class ParkingLotRepository : IParkingLotRepository
     {
         private readonly SmartParkDbContext _context;
+        private readonly ISpotsServices _spotsServices;
 
-        public ParkingLotRepository(SmartParkDbContext context)
+        public ParkingLotRepository(SmartParkDbContext context, ISpotsServices spotsServices)
         {
             _context = context;
-
-            // GetParkingLotEntityMockedResult();
+            _spotsServices = spotsServices;
         }
 
         public async Task<IEnumerable<ParkingLotEntity>> GetAllAsync(int pageNumber, int pageSize)
@@ -36,7 +38,7 @@ namespace SmartPark.Infrastructure.Repositories
                 .FirstOrDefaultAsync(x => x.Id.Equals(id));
         }
 
-        public async Task<BasePatchResponse?> PatchAsync((Guid, PatchParkingLotRequest) request)
+        public async Task<BasePatchOrPutResponse?> PatchAsync((Guid, PatchParkingLotRequest) request)
         {
             var parkingLot = await _context.ParkingLots
                                      .FirstOrDefaultAsync(x => x.Id.Equals(request.Item1));
@@ -78,7 +80,7 @@ namespace SmartPark.Infrastructure.Repositories
 
             await _context.SaveChangesAsync();
 
-            return new BasePatchResponse
+            return new BasePatchOrPutResponse
             {
                 Result = parkingLot,
                 IsUpdated = true
@@ -114,15 +116,27 @@ namespace SmartPark.Infrastructure.Repositories
             };
         }
 
-        private async void GetParkingLotEntityMockedResult()
+        public async Task<GetParkingLotStatusDto?> GetParkingLotStatusAsync(Guid id)
         {
-            if (_context.ParkingLots.Any())
-                return;
+            var parkingLot = await _context.ParkingLots.FirstAsync(x => x.Id == id);
 
-            var mockedParkingLots = AutoFaker.Generate<ParkingLotEntity>(26);
+            if (parkingLot == null)
+                return null;
 
-            _context.ParkingLots.AddRange(mockedParkingLots);
-            await _context.SaveChangesAsync();
+            var parkingRecords = await _context.ParkingRecords
+                                            .Where(x => x.ParkingLotId == id)
+                                            .ToListAsync();
+
+            return new GetParkingLotStatusDto
+            {
+                OccupiedCarSpots = _spotsServices.GetOccupiedCarSpots(parkingRecords, parkingLot),
+                OccupiedMotorSpots = _spotsServices.GetOccupiedMotorSpots(parkingRecords, parkingLot),
+                AvaibleCarSpots = _spotsServices.GetAvaibleCarSpots(parkingRecords, parkingLot),
+                AvailableMotorSpots = _spotsServices.GetAvaibleMotorSpots(parkingRecords, parkingLot),
+                TotalSpots = parkingLot.TotalSpots,
+                TotalCarSpots = parkingLot.CarSpots,
+                TotalMotorSpots = parkingLot.MotorcycleSpots
+            };
         }
     }
 }

@@ -68,7 +68,7 @@ namespace SmartPark.Api.Controllers
         }
 
         [HttpPatch("{id}")]
-        [ProducesResponseType(typeof(BasePatchResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(BasePatchOrPutResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -87,5 +87,14 @@ namespace SmartPark.Api.Controllers
             return await _converter.ExecuteActionAsync(_deleteParkingLotUseCase.Execute(id), typeof(ParkingLotsController));
         }
 
+        [HttpGet("{id}/status")]
+        [ProducesResponseType(typeof(BaseResponse<GetParkingLotStatusDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetStatusById([FromRoute] Guid id)
+        {
+            return await _converter.ExecuteActionAsync(_getParkingLotByIdUseCase.Execute(id), typeof(ParkingLotsController));
+        }
     }
 }

@@ -12,6 +12,7 @@ namespace SmartPark.Infrastructure.Context.ParkingLot
         }
 
         public DbSet<ParkingLotEntity> ParkingLots { get; set; }
+        public DbSet<ParkingRecordEntity> ParkingRecords { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

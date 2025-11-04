@@ -15,5 +15,18 @@
 
         public const string CarSpotsNonNegative = "A quantidade de vagas para carros não pode ser negativa.";
         public const string MotorcycleSpotsNonNegative = "A quantidade de vagas para motos não pode ser negativa.";
+
+        public const string ParkingLotIdRequired = "O ID do estacionamento é obrigatório.";
+        public const string CustomerRequired = "Os dados do cliente são obrigatórios.";
+        public const string VehicleRequired = "Os dados do veículo são obrigatórios.";
+        public const string EntryTimeInvalid = "A data/hora de entrada não pode ser futura.";
+        public const string RequestedHoursPositive = "As horas solicitadas devem ser maiores que zero.";
+
+        public const string CustomerNameRequired = "O nome do cliente é obrigatório.";
+        public const string CustomerCpfInvalid = "O CPF informado é inválido.";
+
+        public const string VehicleNameRequired = "O nome do veículo é obrigatório.";
+        public const string VehiclePlateInvalid = "A placa informada é inválida.";
+        public const string VehicleTypeInvalid = "O tipo de veículo é inválido.";
     }
 }

@@ -1,4 +1,5 @@
 ﻿using SmartPark.Borders.Dtos.ParkingLot.Request;
+using SmartPark.Borders.Dtos.ParkingLot.Response;
 using SmartPark.Borders.Shared.Response;
 using SmartPark.Domain.Entities.ParkingLot;
 
@@ -12,8 +13,10 @@ namespace SmartPark.Borders.Interfaces.Repositories
 
         Task<BasePostResponse> PostAsync(ParkingLotEntity request);
 
-        Task<BasePatchResponse?> PatchAsync((Guid, PatchParkingLotRequest) request);
+        Task<BasePatchOrPutResponse?> PatchAsync((Guid, PatchParkingLotRequest) request);
 
         Task<BaseDeleteResponse?> DeleteAsync(Guid id);
+
+        Task<GetParkingLotStatusDto?> GetParkingLotStatusAsync(Guid id);
     }
 }
