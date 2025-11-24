@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartPark - Frontend</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>SmartPark — Painel</h1>
+      <div class="controls">
+        <label for="baseUrl">API Base URL</label>
+        <input id="baseUrl" type="text" value="https://localhost:7131" />
+        <button id="connectBtn" class="connect-btn-base connect-btn-default">
+          Conectar
+        </button>
+        <button id="createLotBtn">Criar Vaga</button>
+        <span id="status" class="status">Pronto</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="left">
+        <h2>Vagas</h2>
+        <div id="parkingLots" class="list"></div>
+      </section>
+
+      <section class="right">
+        <h2 id="recordsTitle">Registros</h2>
+        <div id="records" class="list"></div>
+
+        <div id="entryFormWrap" class="form-wrap">
+          <h3>Registrar Entrada</h3>
+          <form id="entryForm">
+            <input type="hidden" id="entryParkingLotId" />
+            <label for="customerName">Cliente (nome)</label>
+            <input
+              id="customerName"
+              required
+              placeholder="Nome completo"
+              title="Nome do cliente"
+            />
+            <div class="field-error" id="err-customerName"></div>
+
+            <label for="customerCpf">CPF</label>
+            <input
+              id="customerCpf"
+              required
+              placeholder="000.000.000-00"
+              title="CPF (apenas números ou formatado)"
+            />
+            <div class="field-error" id="err-customerCpf"></div>
+
+            <label for="vehicleName">Veículo (modelo)</label>
+            <input
+              id="vehicleName"
+              required
+              placeholder="Modelo do veículo"
+              title="Modelo do veículo"
+            />
+            <div class="field-error" id="err-vehicleName"></div>
+
+            <label for="vehiclePlate">Placa</label>
+            <input
+              id="vehiclePlate"
+              required
+              placeholder="ABC-1234"
+              title="Placa do veículo"
+            />
+            <div class="field-error" id="err-vehiclePlate"></div>
+
+            <label for="vehicleType">Tipo</label>
+            <select id="vehicleType" title="Tipo de veículo">
+              <option value="1">Carro</option>
+              <option value="2">Moto</option>
+            </select>
+
+            <label for="requestedHours">Horas solicitadas</label>
+            <input
+              id="requestedHours"
+              type="number"
+              min="1"
+              value="1"
+              required
+              placeholder="Horas"
+              title="Número de horas solicitadas"
+            />
+            <div class="field-error" id="err-requestedHours"></div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitEntryBtn">Registrar</button>
+              <button type="button" id="cancelEntry">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small
+        >Conecte-se à API de desenvolvimento (veja
+        `Properties/launchSettings.json` para portas).</small
+      >
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

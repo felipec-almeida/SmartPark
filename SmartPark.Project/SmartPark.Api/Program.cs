@@ -13,6 +13,18 @@ builder.Services
 
 builder.Services.AddEndpointsApiExplorer();
 
+// CORS policy for local development (allows requests from local frontends)
+var devCorsPolicyName = "DevCors";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(devCorsPolicyName, policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
@@ -28,6 +40,9 @@ builder.Services.ConfigureServices();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+// Enable CORS (apply in all environments). In production, restrict this as needed.
+app.UseCors(devCorsPolicyName);
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
